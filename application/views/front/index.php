@@ -58,8 +58,9 @@
     .badge-soft{background:rgba(25,198,183,.12); color:var(--primary);}
 
     /* CATEGORIES */
-    .cat-card{background:#fff; border:1px solid #eef3f6; border-radius:16px; padding:18px; height:100%; transition:.2s}
+    .cat-card{background:#fff; border:1px solid #eef3f6; border-radius:16px; padding:18px; height:100%; transition:.2s; display:block; color:inherit; text-decoration:none;}
     .cat-card:hover{border-color:var(--primary); box-shadow:0 14px 40px rgba(0,0,0,.08)}
+    .cat-card .fw-semibold{color:#333;}
     .cat-icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(25,198,183,.12);color:var(--primary)}
 
     /* BANNERS */
@@ -207,64 +208,64 @@
     <div class="container" data-aos="fade-up">
       <div class="d-flex justify-content-between align-items-end mb-3">
         <h4 class="m-0">Explore by category</h4>
-        <a href="#" class="link-secondary">View all</a>
+        <a href="<?php echo base_url('site_controller/all_jobs'); ?>" class="link-secondary">View all</a>
       </div>
       <div class="row g-3">
         <div class="col-6 col-md-3">
-          <div class="cat-card text-center">
+          <a href="<?php echo base_url('site_controller/category/Software Development'); ?>" class="cat-card text-center text-decoration-none">
             <div class="cat-icon mx-auto mb-2"><i class="bi bi-code-slash"></i></div>
             <div class="fw-semibold">Software Development</div>
             <div class="text-muted small">56,320 jobs</div>
-          </div>
+          </a>
         </div>
         <div class="col-6 col-md-3">
-          <div class="cat-card text-center">
+          <a href="<?php echo base_url('site_controller/category/Data %26 Analytics'); ?>" class="cat-card text-center text-decoration-none">
             <div class="cat-icon mx-auto mb-2"><i class="bi bi-bar-chart"></i></div>
             <div class="fw-semibold">Data & Analytics</div>
             <div class="text-muted small">18,402 jobs</div>
-          </div>
+          </a>
         </div>
         <div class="col-6 col-md-3">
-          <div class="cat-card text-center">
+          <a href="<?php echo base_url('site_controller/category/Design'); ?>" class="cat-card text-center text-decoration-none">
             <div class="cat-icon mx-auto mb-2"><i class="bi bi-brush"></i></div>
             <div class="fw-semibold">Design</div>
             <div class="text-muted small">8,910 jobs</div>
-          </div>
+          </a>
         </div>
         <div class="col-6 col-md-3">
-          <div class="cat-card text-center">
+          <a href="<?php echo base_url('site_controller/category/Customer Support'); ?>" class="cat-card text-center text-decoration-none">
             <div class="cat-icon mx-auto mb-2"><i class="bi bi-headset"></i></div>
             <div class="fw-semibold">Customer Support</div>
             <div class="text-muted small">12,765 jobs</div>
-          </div>
+          </a>
         </div>
         <div class="col-6 col-md-3">
-          <div class="cat-card text-center">
+          <a href="<?php echo base_url('site_controller/category/Banking %26 Finance'); ?>" class="cat-card text-center text-decoration-none">
             <div class="cat-icon mx-auto mb-2"><i class="bi bi-bank"></i></div>
             <div class="fw-semibold">Banking & Finance</div>
             <div class="text-muted small">9,321 jobs</div>
-          </div>
+          </a>
         </div>
         <div class="col-6 col-md-3">
-          <div class="cat-card text-center">
+          <a href="<?php echo base_url('site_controller/category/Marketing'); ?>" class="cat-card text-center text-decoration-none">
             <div class="cat-icon mx-auto mb-2"><i class="bi bi-globe2"></i></div>
             <div class="fw-semibold">Marketing</div>
             <div class="text-muted small">7,540 jobs</div>
-          </div>
+          </a>
         </div>
         <div class="col-6 col-md-3">
-          <div class="cat-card text-center">
+          <a href="<?php echo base_url('site_controller/category/Operations'); ?>" class="cat-card text-center text-decoration-none">
             <div class="cat-icon mx-auto mb-2"><i class="bi bi-truck"></i></div>
             <div class="fw-semibold">Operations</div>
             <div class="text-muted small">6,101 jobs</div>
-          </div>
+          </a>
         </div>
         <div class="col-6 col-md-3">
-          <div class="cat-card text-center">
+          <a href="<?php echo base_url('site_controller/category/HR %26 Recruitment'); ?>" class="cat-card text-center text-decoration-none">
             <div class="cat-icon mx-auto mb-2"><i class="bi bi-diagram-3"></i></div>
             <div class="fw-semibold">HR & Recruitment</div>
             <div class="text-muted small">5,410 jobs</div>
-          </div>
+          </a>
         </div>
       </div>
     </div>
@@ -277,113 +278,40 @@
         <h4 class="m-0">Featured jobs</h4>
         <div>
           <button class="btn btn-sm btn-outline-secondary me-2"><i class="bi bi-funnel"></i> Filters</button>
-          <a href="#" class="link-secondary">View all</a>
+          <a href="<?php echo base_url('site_controller/all_jobs'); ?>" class="link-secondary">View all</a>
         </div>
       </div>
       <div class="row g-3">
-        <!-- Job card template x 6 -->
-        <div class="col-md-6 col-lg-4">
-          <article class="job-card">
-            <div class="d-flex justify-content-between align-items-start">
-              <h6 class="mb-1">Senior React Developer</h6>
-              <span class="badge rounded-pill badge-soft">Remote</span>
+        <?php if (!empty($featured_jobs)): ?>
+          <?php foreach ($featured_jobs as $job): ?>
+            <div class="col-md-6 col-lg-4">
+              <article class="job-card">
+                <div class="d-flex justify-content-between align-items-start">
+                  <h6 class="mb-1"><?php echo $job['title']; ?></h6>
+                  <span class="badge rounded-pill badge-soft"><?php echo $job['job_type']; ?></span>
+                </div>
+                <div class="small text-muted mb-1"><?php echo $job['company']; ?> • <?php echo $job['location']; ?></div>
+                <div class="small mb-2"><i class="bi bi-currency-rupee"></i> <?php echo $job['salary_min']; ?>–<?php echo $job['salary_max']; ?> LPA • <?php echo $job['experience_min']; ?>–<?php echo $job['experience_max']; ?> yrs</div>
+                <div class="d-flex gap-2 flex-wrap mb-3">
+                  <?php 
+                  $skills = explode(',', $job['skills']);
+                  foreach (array_slice($skills, 0, 3) as $skill): 
+                  ?>
+                    <span class="pill"><?php echo trim($skill); ?></span>
+                  <?php endforeach; ?>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <a class="btn btn-outline-primary btn-sm rounded-pill" href="<?php echo base_url('site_controller/job_details/' . $job['id']); ?>">View details</a>
+                  <a class="btn btn-primary btn-sm rounded-pill" href="<?php echo base_url('site_controller/apply_job/' . $job['id']); ?>">Apply</a>
+                </div>
+              </article>
             </div>
-            <div class="small text-muted mb-1">Acme Tech • Bangalore, KA</div>
-            <div class="small mb-2"><i class="bi bi-currency-rupee"></i> 16–24 LPA • 4–8 yrs</div>
-            <div class="d-flex gap-2 flex-wrap mb-3">
-              <span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">Redux</span>
-            </div>
-            <div class="d-flex justify-content-between">
-              <a class="btn btn-outline-primary btn-sm rounded-pill" href="#">View details</a>
-              <button class="btn btn-primary btn-sm rounded-pill">Apply</button>
-            </div>
-          </article>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <article class="job-card">
-            <div class="d-flex justify-content-between align-items-start">
-              <h6 class="mb-1">Data Analyst</h6>
-              <span class="badge rounded-pill badge-soft">On-site</span>
-            </div>
-            <div class="small text-muted mb-1">InsightWorks • Pune, MH</div>
-            <div class="small mb-2"><i class="bi bi-currency-rupee"></i> 8–12 LPA • 2–5 yrs</div>
-            <div class="d-flex gap-2 flex-wrap mb-3">
-              <span class="pill">SQL</span><span class="pill">Python</span><span class="pill">Power BI</span>
-            </div>
-            <div class="d-flex justify-content-between">
-              <a class="btn btn-outline-primary btn-sm rounded-pill" href="#">View details</a>
-              <button class="btn btn-primary btn-sm rounded-pill">Apply</button>
-            </div>
-          </article>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <article class="job-card">
-            <div class="d-flex justify-content-between align-items-start">
-              <h6 class="mb-1">UX Designer</h6>
-              <span class="badge rounded-pill badge-soft">Hybrid</span>
-            </div>
-            <div class="small text-muted mb-1">Pixel & Co • Gurgaon, HR</div>
-            <div class="small mb-2"><i class="bi bi-currency-rupee"></i> 10–15 LPA • 3–6 yrs</div>
-            <div class="d-flex gap-2 flex-wrap mb-3">
-              <span class="pill">Figma</span><span class="pill">Prototyping</span><span class="pill">UX Research</span>
-            </div>
-            <div class="d-flex justify-content-between">
-              <a class="btn btn-outline-primary btn-sm rounded-pill" href="#">View details</a>
-              <button class="btn btn-primary btn-sm rounded-pill">Apply</button>
-            </div>
-          </article>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <article class="job-card">
-            <div class="d-flex justify-content-between align-items-start">
-              <h6 class="mb-1">DevOps Engineer</h6>
-              <span class="badge rounded-pill badge-soft">Remote</span>
-            </div>
-            <div class="small text-muted mb-1">Nimbus Cloud • Remote</div>
-            <div class="small mb-2"><i class="bi bi-currency-rupee"></i> 18–26 LPA • 5–9 yrs</div>
-            <div class="d-flex gap-2 flex-wrap mb-3">
-              <span class="pill">AWS</span><span class="pill">Kubernetes</span><span class="pill">CI/CD</span>
-            </div>
-            <div class="d-flex justify-content-between">
-              <a class="btn btn-outline-primary btn-sm rounded-pill" href="#">View details</a>
-              <button class="btn btn-primary btn-sm rounded-pill">Apply</button>
-            </div>
-          </article>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <article class="job-card">
-            <div class="d-flex justify-content-between align-items-start">
-              <h6 class="mb-1">Android Developer</h6>
-              <span class="badge rounded-pill badge-soft">On-site</span>
-            </div>
-            <div class="small text-muted mb-1">Mobiverse • Mumbai, MH</div>
-            <div class="small mb-2"><i class="bi bi-currency-rupee"></i> 9–14 LPA • 2–5 yrs</div>
-            <div class="d-flex gap-2 flex-wrap mb-3">
-              <span class="pill">Kotlin</span><span class="pill">Jetpack</span><span class="pill">REST API</span>
-            </div>
-            <div class="d-flex justify-content-between">
-              <a class="btn btn-outline-primary btn-sm rounded-pill" href="#">View details</a>
-              <button class="btn btn-primary btn-sm rounded-pill">Apply</button>
-            </div>
-          </article>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <article class="job-card">
-            <div class="d-flex justify-content-between align-items-start">
-              <h6 class="mb-1">Finance Associate</h6>
-              <span class="badge rounded-pill badge-soft">Hybrid</span>
-            </div>
-            <div class="small text-muted mb-1">Credwise • Chennai, TN</div>
-            <div class="small mb-2"><i class="bi bi-currency-rupee"></i> 6–9 LPA • 1–3 yrs</div>
-            <div class="d-flex gap-2 flex-wrap mb-3">
-              <span class="pill">Excel</span><span class="pill">Tally</span><span class="pill">MIS</span>
-            </div>
-            <div class="d-flex justify-content-between">
-              <a class="btn btn-outline-primary btn-sm rounded-pill" href="#">View details</a>
-              <button class="btn btn-primary btn-sm rounded-pill">Apply</button>
-            </div>
-          </article>
-        </div>
+          <?php endforeach; ?>
+        <?php else: ?>
+          <div class="col-12 text-center">
+            <p>No featured jobs available at the moment.</p>
+          </div>
+        <?php endif; ?>
       </div>
     </div>
   </section>

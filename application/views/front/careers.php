@@ -196,7 +196,7 @@
             </div>
             <p class="text-muted">Develop and maintain our core platform. Experience with PHP, Node.js, and React is a plus.</p>
           </div>
-          <a href="#" class="btn mt-3">Apply Now</a>
+          <a href="<?php echo base_url('site_controller/apply_job/11'); ?>" class="btn mt-3">Apply Now</a>
         </div>
       </div>
       
@@ -209,7 +209,7 @@
             </div>
             <p class="text-muted">Lead research and development of our AI-powered job matching algorithms.</p>
           </div>
-          <a href="#" class="btn mt-3">Apply Now</a>
+          <a href="<?php echo base_url('site_controller/apply_job/3'); ?>" class="btn mt-3">Apply Now</a>
         </div>
       </div>
       
@@ -222,7 +222,7 @@
             </div>
             <p class="text-muted">Define the product roadmap and drive the development of new features.</p>
           </div>
-          <a href="#" class="btn mt-3">Apply Now</a>
+          <a href="<?php echo base_url('site_controller/apply_job/41'); ?>" class="btn mt-3">Apply Now</a>
         </div>
       </div>
       
@@ -235,7 +235,7 @@
             </div>
             <p class="text-muted">Execute and optimize our digital marketing campaigns to attract new users.</p>
           </div>
-          <a href="#" class="btn mt-3">Apply Now</a>
+          <a href="<?php echo base_url('site_controller/apply_job/44'); ?>" class="btn mt-3">Apply Now</a>
         </div>
       </div>
     </div>
